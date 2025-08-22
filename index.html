@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SD Bildo — Building Materials</title>
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- AOS (on-scroll animations) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <style>
+    :root{ --brand:#dc2626; }
+    body{ font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    /* Glass blur helpers */
+    .glass{ background: rgba(255,255,255,.7); backdrop-filter: blur(10px); }
+    /* Hide number input arrows */
+    input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number]{ -moz-appearance:textfield; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <!-- Floating gradient background blobs -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full blur-3xl opacity-40" style="background: radial-gradient(circle at 30% 30%, #fb7185, transparent 60%);"></div>
+    <div class="absolute -bottom-24 -right-24 w-[28rem] h-[28rem] rounded-full blur-3xl opacity-40" style="background: radial-gradient(circle at 70% 70%, #fde68a, transparent 60%);"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 glass shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-3">
+        <a href="#home" class="flex items-center gap-3 group">
+          <img src="images/logo.png" alt="SD Bildo" class="w-10 h-10 rounded-full ring-2 ring-white/70 group-hover:rotate-6 transition" onerror="this.src='https://dummyimage.com/80x80/eeeeee/111111&text=SD'">
+          <div>
+            <p class="text-xl font-extrabold tracking-tight">SD Bildo</p>
+            <p class="text-xs text-gray-500 -mt-1">Building Materials</p>
+          </div>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 font-semibold">
+          <a href="#products" class="hover:text-red-600">Products</a>
+          <a href="#about" class="hover:text-red-600">About</a>
+          <a href="#contact" class="hover:text-red-600">Contact</a>
+          <button id="openCart" class="relative bg-red-600 text-white px-4 py-2 rounded-full shadow hover:bg-red-700 transition">
+            Cart
+            <span id="cartCount" class="absolute -top-2 -right-2 text-xs bg-white text-red-600 rounded-full px-1.5 min-w-[20px] text-center font-bold">0</span>
+          </button>
+        </nav>
+        <button id="openMenu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-white shadow">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M3.75 6.75h16.5v1.5H3.75v-1.5ZM3.75 11.25h16.5v1.5H3.75v-1.5ZM3.75 15.75h16.5v1.5H3.75v-1.5Z"/></svg>
+        </button>
+      </div>
+      <!-- Mobile menu -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4">
+        <div class="flex flex-col gap-3">
+          <a href="#products" class="py-2">Products</a>
+          <a href="#about" class="py-2">About</a>
+          <a href="#contact" class="py-2">Contact</a>
+          <button id="openCartMobile" class="bg-red-600 text-white px-4 py-2 rounded-full shadow w-max">Open Cart</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="pt-24">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="min-h-[72vh] grid md:grid-cols-2 items-center gap-10">
+        <div class="space-y-4" data-aos="fade-right">
+          <div class="inline-flex items-center gap-2 bg-white shadow px-3 py-1 rounded-full">
+            <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></span>
+            <span class="text-sm font-semibold">Pan‑India Shipping Available</span>
+          </div>
+          <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">Strong Foundations for Strong Buildings</h1>
+          <p class="text-gray-600">AAC Blocks • Ready Mix Plaster • Tiles Adhesive • Block Joining Mortar — premium building materials delivered across India.</p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#products" class="bg-red-600 text-white px-6 py-3 rounded-xl shadow hover:shadow-lg hover:-translate-y-0.5 transition">Shop Products</a>
+            <a href="#contact" class="px-6 py-3 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 transition">Talk to Sales</a>
+          </div>
+          <!-- Pincode checker -->
+          <div class="mt-6 glass rounded-2xl p-4 shadow" data-aos="fade-up">
+            <p class="font-semibold mb-2">Check Delivery to Your Pincode</p>
+            <div class="flex gap-3 items-center">
+              <input id="pincode" type="number" inputmode="numeric" placeholder="Enter 6‑digit pincode" class="w-full md:w-60 px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-500 bg-white" />
+              <button id="checkPin" class="px-5 py-3 rounded-xl bg-gray-900 text-white hover:bg-black">Check</button>
+            </div>
+            <p id="pinResult" class="mt-2 text-sm"></p>
+          </div>
+        </div>
+        <div class="relative" data-aos="fade-left">
+          <div class="aspect-square rounded-3xl bg-gradient-to-tr from-red-50 to-amber-50 shadow-inner"></div>
+          <!-- Floating product silhouettes (replace src with real PNGs if available) -->
+          <img src="images/block.png" onerror="this.style.display='none'" class="absolute -top-6 left-4 w-28 drop-shadow-xl select-none floating" alt="AAC Block">
+          <img src="images/plaster.png" onerror="this.style.display='none'" class="absolute top-10 -right-6 w-28 drop-shadow-xl select-none floating2" alt="Plaster Bag">
+          <img src="images/adhesive.png" onerror="this.style.display='none'" class="absolute bottom-8 left-14 w-28 drop-shadow-xl select-none floating3" alt="Adhesive Bag">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-extrabold" data-aos="fade-right">Our Products</h2>
+          <p class="text-gray-600" data-aos="fade-right" data-aos-delay="100">High‑quality materials trusted by builders.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3" data-aos="fade-left">
+          <input id="search" type="text" placeholder="Search products…" class="px-4 py-2 rounded-xl border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-red-500">
+          <select id="category" class="px-4 py-2 rounded-xl border border-gray-300 bg-white">
+            <option value="all">All Categories</option>
+            <option value="blocks">AAC Blocks</option>
+            <option value="plaster">Ready Mix Plaster</option>
+            <option value="adhesive">Tiles Adhesive</option>
+            <option value="mortar">Block Joining Mortar</option>
+          </select>
+          <select id="sort" class="px-4 py-2 rounded-xl border border-gray-300 bg-white">
+            <option value="featured">Sort: Featured</option>
+            <option value="priceAsc">Price: Low to High</option>
+            <option value="priceDesc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="productGrid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-20 bg-gray-100">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div data-aos="fade-right">
+          <h3 class="text-3xl font-extrabold mb-3">About SD Bildo</h3>
+          <p class="text-gray-700 leading-relaxed">We supply premium construction materials across India with a focus on quality, reliability and timely delivery. From AAC blocks to adhesives and mortars, our products help you build faster and better.</p>
+          <ul class="mt-4 space-y-2 text-gray-700">
+            <li>• ISO & GST compliant invoicing</li>
+            <li>• Pan‑India logistics partners</li>
+            <li>• Bulk & B2B pricing available</li>
+          </ul>
+        </div>
+        <div class="glass rounded-3xl p-6 shadow" data-aos="fade-left">
+          <h4 class="text-xl font-bold mb-2">Company Details</h4>
+          <div class="grid sm:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 bg-white rounded-xl shadow">
+              <p class="text-gray-500">Owner</p>
+              <p class="font-semibold">Yogesh D. Patil</p>
+            </div>
+            <div class="p-4 bg-white rounded-xl shadow">
+              <p class="text-gray-500">Contact</p>
+              <p class="font-semibold"><a href="tel:8888591293" class="text-red-600">8888591293</a>, <a href="tel:8446131293" class="text-red-600">8446131293</a></p>
+            </div>
+            <div class="p-4 bg-white rounded-xl shadow sm:col-span-2">
+              <p class="text-gray-500">Address</p>
+              <p class="font-semibold">Vighnahar Society, S.No. 132/1/1, Behind Telephone Exchange, Warje – Pune, 411058</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-20">
+    <div class="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
+      <h3 class="text-3xl md:text-4xl font-extrabold mb-6" data-aos="fade-up">Contact & Enquiry</h3>
+      <div class="grid md:grid-cols-2 gap-8">
+        <form id="enquiryForm" class="bg-white rounded-3xl p-6 shadow space-y-4" data-aos="fade-right">
+          <div>
+            <label class="block text-sm font-semibold mb-1">Name</label>
+            <input required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-red-500" placeholder="Your name" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">Email</label>
+            <input type="email" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-red-500" placeholder="you@email.com" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">Phone</label>
+            <input type="tel" required pattern="[0-9]{10}" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-red-500" placeholder="10‑digit mobile" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">Message</label>
+            <textarea rows="4" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-red-500" placeholder="Tell us about your requirement…"></textarea>
+          </div>
+          <button class="w-full bg-gray-900 text-white py-3 rounded-xl hover:bg-black">Send Enquiry</button>
+        </form>
+        <div class="glass rounded-3xl p-6 shadow space-y-4" data-aos="fade-left">
+          <h4 class="text-xl font-bold">Quick Support</h4>
+          <a href="https://wa.me/918888591293" target="_blank" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700"><span>WhatsApp</span></a>
+          <div class="text-sm text-gray-700">
+            <p>Email: <span class="font-semibold">info@sdbildo.example</span></p>
+            <p>Hours: Mon–Sat, 9am–7pm</p>
+          </div>
+          <iframe title="map" class="w-full h-64 rounded-2xl border" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Warje%20Pune&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-300">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-8 flex flex-col md:flex-row gap-6 justify-between items-center">
+      <p>© <span id="year"></span> SD Bildo. All rights reserved.</p>
+      <div class="text-sm">Made with ❤ for quality construction.</div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[420px] bg-white shadow-2xl z-[60] translate-x-full transition-transform">
+    <div class="flex items-center justify-between px-5 py-4 border-b">
+      <h4 class="text-lg font-bold">Your Cart</h4>
+      <button id="closeCart" class="p-2 rounded-full hover:bg-gray-100">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M6.225 4.811 4.811 6.225 10.586 12l-5.775 5.775 1.414 1.414L12 13.414l5.775 5.775 1.414-1.414L13.414 12l5.775-5.775-1.414-1.414L12 10.586 6.225 4.811Z"/></svg>
+      </button>
+    </div>
+    <div id="cartItems" class="p-5 space-y-4 max-h-[60vh] overflow-y-auto"></div>
+    <div class="p-5 border-t space-y-3">
+      <div class="flex justify-between font-semibold"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+      <div class="flex justify-between text-sm text-gray-600"><span>Shipping</span><span id="shipping">₹0</span></div>
+      <div class="flex justify-between text-lg font-extrabold"><span>Total</span><span id="total">₹0</span></div>
+      <button id="checkoutBtn" class="w-full bg-red-600 text-white py-3 rounded-xl hover:bg-red-700">Proceed to Checkout</button>
+    </div>
+  </div>
+  <div id="drawerBackdrop" class="fixed inset-0 bg-black/40 z-50 hidden"></div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="fixed inset-0 z-[70] hidden">
+    <div class="absolute inset-0 bg-black/50"></div>
+    <div class="relative max-w-3xl mx-auto mt-10 bg-white rounded-3xl shadow-xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b">
+        <h4 class="text-xl font-bold">Checkout</h4>
+        <button id="closeCheckout" class="p-2 rounded-full hover:bg-gray-100">✕</button>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 p-6">
+        <form id="checkoutForm" class="space-y-3">
+          <div>
+            <label class="block text-sm font-semibold mb-1">Full Name</label>
+            <input id="c_name" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-red-500" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">Phone</label>
+            <input id="c_phone" required pattern="[0-9]{10}" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-red-500" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">Email</label>
+            <input id="c_email" type="email" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-red-500" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">Address</label>
+            <textarea id="c_address" required rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-red-500"></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-sm font-semibold mb-1">City</label>
+              <input id="c_city" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-red-500" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Pincode</label>
+              <input id="c_pincode" required pattern="[0-9]{6}" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-red-500" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-sm font-semibold mb-1">State</label>
+              <input id="c_state" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-red-500" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">GST (optional)</label>
+              <input id="c_gst" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-red-500" placeholder="22AAAAA0000A1Z5" />
+            </div>
+          </div>
+        </form>
+        <div class="space-y-3">
+          <div class="bg-gray-50 rounded-2xl p-4">
+            <h5 class="font-bold mb-2">Order Summary</h5>
+            <div id="summaryItems" class="space-y-2 max-h-44 overflow-y-auto"></div>
+            <div class="border-t mt-3 pt-3 text-sm space-y-1">
+              <div class="flex justify-between"><span>Subtotal</span><span id="s_subtotal">₹0</span></div>
+              <div class="flex justify-between"><span>Shipping</span><span id="s_shipping">₹0</span></div>
+              <div class="flex justify-between font-bold text-lg"><span>Total</span><span id="s_total">₹0</span></div>
+            </div>
+          </div>
+          <button id="payBtn" class="w-full bg-emerald-600 text-white py-3 rounded-xl hover:bg-emerald-700">Pay Securely</button>
+          <p class="text-xs text-gray-500">Payment is simulated for demo. Integrate Razorpay/Stripe keys in production.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mock Payment Gateway (Simulated) -->
+  <div id="paymentSheet" class="fixed inset-0 z-[80] hidden">
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="relative max-w-md mx-auto mt-24 bg-white rounded-3xl p-6 shadow-2xl text-center">
+      <h4 class="text-xl font-bold">Razorpay (Demo)</h4>
+      <p class="text-gray-600 mt-1">No real money will be charged.</p>
+      <div class="my-4 p-4 bg-gray-50 rounded-2xl">
+        <p class="text-sm">Amount</p>
+        <p id="payAmount" class="text-3xl font-extrabold mt-1">₹0</p>
+      </div>
+      <div class="flex gap-3">
+        <button id="paySuccess" class="flex-1 bg-emerald-600 text-white py-3 rounded-xl hover:bg-emerald-700">Pay Success</button>
+        <button id="payFail" class="flex-1 bg-red-600 text-white py-3 rounded-xl hover:bg-red-700">Fail</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] hidden"></div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // ---------- Data (You can replace with API later) ----------
+    const PRODUCTS = [
+      {id:'a1', name:'AAC Blocks (4 inch)', price: 38, unit:'per block', category:'blocks', img:'images/block.png', desc:'Lightweight, insulated AAC blocks. Size 600x200x100mm.'},
+      {id:'a2', name:'AAC Blocks (6 inch)', price: 55, unit:'per block', category:'blocks', img:'images/block.png', desc:'High strength AAC block. Size 600x200x150mm.'},
+      {id:'p1', name:'Ready Mix Plaster 40kg', price: 240, unit:'per bag', category:'plaster', img:'images/plaster.png', desc:'Premium finish plaster for faster application.'},
+      {id:'t1', name:'Tiles Adhesive 20kg', price: 320, unit:'per bag', category:'adhesive', img:'images/adhesive.png', desc:'High-bond adhesive for ceramic & vitrified tiles.'},
+      {id:'m1', name:'Block Joining Mortar 40kg', price: 260, unit:'per bag', category:'mortar', img:'images/mortar.png', desc:'Thin-bed mortar for AAC block masonry.'},
+      {id:'t2', name:'Tiles Grout 1kg', price: 85, unit:'per pack', category:'adhesive', img:'images/adhesive.png', desc:'Stain‑resistant grout for tile joints.'}
+    ];
+
+    const CART_KEY = 'sdbildo_cart_v1';
+
+    const qs = s => document.querySelector(s);
+    const qsa = s => [...document.querySelectorAll(s)];
+
+    // ---------- Helpers ----------
+    const money = n => `₹${Number(n).toLocaleString('en-IN')}`;
+    const loadCart = () => JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    const saveCart = cart => localStorage.setItem(CART_KEY, JSON.stringify(cart));
+
+    function calcShipping(pincode, subtotal){
+      // Basic demo logic: zones by pincode first digit
+      const first = String(pincode||'')[0];
+      if(!/^[1-9][0-9]{5}$/.test(String(pincode||''))) return 0;
+      const zone = ({'1':120,'2':140,'3':120,'4':100,'5':100,'6':140,'7':160,'8':180,'9':180})[first] || 150;
+      // Free shipping over threshold
+      const shipping = subtotal > 5000 ? 0 : zone;
+      return shipping;
+    }
+
+    function pincheck(pin){
+      // Serviceable if valid 6-digit and not starting with 0
+      if(!/^[1-9][0-9]{5}$/.test(pin)) return {ok:false, msg:'Please enter a valid 6‑digit pincode.'};
+      // For demo we consider all India serviceable
+      return {ok:true, msg:'Great! We deliver to your area.'};
+    }
+
+    function toast(msg, type='info'){
+      const el = qs('#toast');
+      el.innerHTML = `<div class="px-4 py-3 rounded-xl shadow text-white ${type==='success'?'bg-emerald-600': type==='error'?'bg-red-600':'bg-gray-900'}">${msg}</div>`;
+      el.classList.remove('hidden');
+      setTimeout(()=> el.classList.add('hidden'), 2500);
+    }
+
+    // ---------- Render Products ----------
+    const grid = qs('#productGrid');
+    function renderProducts(){
+      const term = qs('#search').value.toLowerCase();
+      const cat = qs('#category').value;
+      const sort = qs('#sort').value;
+      let list = PRODUCTS.filter(p => (cat==='all' || p.category===cat) && p.name.toLowerCase().includes(term));
+      if(sort==='priceAsc') list.sort((a,b)=>a.price-b.price);
+      if(sort==='priceDesc') list.sort((a,b)=>b.price-a.price);
+      grid.innerHTML = list.map(p=>`
+        <div class="group bg-white rounded-2xl p-5 shadow hover:shadow-xl transition border border-gray-100" data-aos="zoom-in">
+          <div class="aspect-[4/3] bg-gray-50 rounded-xl flex items-center justify-center overflow-hidden">
+            <img src="${p.img}" onerror="this.src='https://dummyimage.com/300x200/eeeeee/111111&text=No+Image'" class="object-contain w-full h-full group-hover:scale-105 transition" alt="${p.name}">
+          </div>
+          <div class="mt-4">
+            <h4 class="font-bold text-lg">${p.name}</h4>
+            <p class="text-sm text-gray-600">${p.desc}</p>
+            <div class="flex items-end justify-between mt-3">
+              <div>
+                <div class="text-2xl font-extrabold">${money(p.price)}</div>
+                <div class="text-xs text-gray-500">${p.unit}</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="number" min="1" value="1" class="w-16 text-center px-2 py-2 rounded-xl border border-gray-300" id="qty_${p.id}">
+                <button class="bg-red-600 text-white px-4 py-2 rounded-xl hover:bg-red-700" onclick="addToCart('${p.id}')">Add</button>
+              </div>
+            </div>
+          </div>
+        </div>`).join('');
+      AOS.refreshHard();
+    }
+
+    // ---------- Cart Logic ----------
+    const cartDrawer = qs('#cartDrawer');
+    const drawerBackdrop = qs('#drawerBackdrop');
+
+    function openCart(){ cartDrawer.classList.remove('translate-x-full'); drawerBackdrop.classList.remove('hidden'); }
+    function closeCart(){ cartDrawer.classList.add('translate-x-full'); drawerBackdrop.classList.add('hidden'); }
+
+    function addToCart(id){
+      const qtyEl = qs('#qty_'+id);
+      const qty = Math.max(1, parseInt(qtyEl?.value||'1'));
+      const prod = PRODUCTS.find(p=>p.id===id);
+      let cart = loadCart();
+      const existing = cart.find(i=>i.id===id);
+      if(existing) existing.qty += qty; else cart.push({id, qty});
+      saveCart(cart);
+      renderCart();
+      toast(`${prod.name} added to cart`, 'success');
+      gsap.from('#cartCount', {scale:0.6, duration:0.3});
+    }
+
+    function removeFromCart(id){
+      let cart = loadCart().filter(i=>i.id!==id);
+      saveCart(cart); renderCart();
+    }
+
+    function updateQty(id, qty){
+      let cart = loadCart();
+      const item = cart.find(i=>i.id===id); if(!item) return;
+      item.qty = Math.max(1, qty);
+      saveCart(cart); renderCart();
+    }
+
+    function renderCart(){
+      const wrap = qs('#cartItems');
+      const cart = loadCart();
+      if(cart.length===0){
+        wrap.innerHTML = `<p class='text-gray-500'>Your cart is empty.</p>`;
+        qs('#cartCount').innerText = '0';
+        qs('#subtotal').innerText = money(0);
+        qs('#shipping').innerText = money(0);
+        qs('#total').innerText = money(0);
+        return;
+      }
+      let subtotal = 0;
+      wrap.innerHTML = cart.map(({id, qty})=>{
+        const p = PRODUCTS.find(x=>x.id===id);
+        const line = p.price * qty; subtotal += line;
+        return `<div class="flex gap-3 items-center">
+          <img src='${p.img}' onerror="this.src='https://dummyimage.com/64x64/eeeeee/111111&text=+'" class='w-16 h-16 rounded-lg object-contain bg-gray-50'>
+          <div class='flex-1'>
+            <p class='font-semibold'>${p.name}</p>
+            <p class='text-sm text-gray-500'>${p.unit}</p>
+            <div class='flex items-center gap-2 mt-1'>
+              <input type='number' min='1' value='${qty}' class='w-16 text-center px-2 py-1 rounded-lg border' onchange="updateQty('${id}', parseInt(this.value))">
+              <span class='ml-auto font-bold'>${money(line)}</span>
+            </div>
+          </div>
+          <button class='p-2 rounded-lg hover:bg-gray-100' onclick="removeFromCart('${id}')">✕</button>
+        </div>`;
+      }).join('');
+
+      // shipping based on last checked/entered pincode
+      const pin = localStorage.getItem('last_pin') || '';
+      const shipping = calcShipping(pin, subtotal);
+      qs('#cartCount').innerText = String(cart.reduce((a,c)=>a+c.qty,0));
+      qs('#subtotal').innerText = money(subtotal);
+      qs('#shipping').innerText = money(shipping);
+      qs('#total').innerText = money(subtotal + shipping);
+    }
+
+    // ---------- Summary in Checkout ----------
+    function renderSummary(){
+      const sumWrap = qs('#summaryItems');
+      const cart = loadCart();
+      let subtotal = 0;
+      sumWrap.innerHTML = cart.map(({id, qty})=>{
+        const p = PRODUCTS.find(x=>x.id===id); const line = p.price*qty; subtotal += line;
+        return `<div class='flex justify-between text-sm'><span>${p.name} × ${qty}</span><span>${money(line)}</span></div>`;
+      }).join('');
+      const pin = qs('#c_pincode').value || localStorage.getItem('last_pin') || '';
+      const shipping = calcShipping(pin, subtotal);
+      qs('#s_subtotal').innerText = money(subtotal);
+      qs('#s_shipping').innerText = money(shipping);
+      qs('#s_total').innerText = money(subtotal+shipping);
+      qs('#payAmount').innerText = money(subtotal+shipping);
+    }
+
+    // ---------- Events ----------
+    window.addEventListener('load', () => {
+      AOS.init({ duration: 1000, once: true });
+      gsap.from('#navbar', {y:-80, opacity:0, duration:0.6, ease:'power2.out'});
+      // floating images
+      gsap.to('.floating', {y:12, rotation:3, repeat:-1, yoyo:true, duration:2});
+      gsap.to('.floating2', {y:-10, rotation:-4, repeat:-1, yoyo:true, duration:2.2});
+      gsap.to('.floating3', {y:8, rotation:2, repeat:-1, yoyo:true, duration:2.4});
+      document.getElementById('year').textContent = new Date().getFullYear();
+      renderProducts();
+      renderCart();
+    });
+
+    // search/filter/sort
+    ['#search','#category','#sort'].forEach(id=> qs(id).addEventListener('input', renderProducts));
+
+    // mobile menu
+    qs('#openMenu').addEventListener('click', ()=> qs('#mobileMenu').classList.toggle('hidden'));
+
+    // cart open/close
+    qs('#openCart').addEventListener('click', openCart);
+    qs('#openCartMobile').addEventListener('click', openCart);
+    qs('#closeCart').addEventListener('click', closeCart);
+    drawerBackdrop.addEventListener('click', closeCart);
+
+    // pincode checker
+    qs('#checkPin').addEventListener('click', ()=>{
+      const pin = qs('#pincode').value.trim();
+      const res = pincheck(pin);
+      const el = qs('#pinResult');
+      if(res.ok){ el.textContent = '✅ '+res.msg; el.className='mt-2 text-sm text-emerald-700'; localStorage.setItem('last_pin', pin); renderCart(); }
+      else{ el.textContent = '❌ '+res.msg; el.className='mt-2 text-sm text-red-700'; }
+    });
+
+    // checkout
+    const checkoutBtn = qs('#checkoutBtn');
+    const checkoutModal = qs('#checkoutModal');
+    const closeCheckout = qs('#closeCheckout');
+
+    checkoutBtn.addEventListener('click', ()=>{
+      const cart = loadCart();
+      if(cart.length===0){ toast('Your cart is empty', 'error'); return; }
+      checkoutModal.classList.remove('hidden');
+      renderSummary();
+    });
+    closeCheckout.addEventListener('click', ()=> checkoutModal.classList.add('hidden'));
+
+    // Update summary when pincode changes in checkout
+    qs('#c_pincode').addEventListener('input', renderSummary);
+
+    // Payment (Simulated)
+    const payBtn = qs('#payBtn');
+    const sheet = qs('#paymentSheet');
+    const paySuccess = qs('#paySuccess');
+    const payFail = qs('#payFail');
+
+    payBtn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      // basic validation
+      const req = ['#c_name','#c_phone','#c_address','#c_city','#c_pincode','#c_state'];
+      for(const id of req){ if(!qs(id).value){ toast('Please fill all required fields', 'error'); return; } }
+      const pin = qs('#c_pincode').value; const chk = pincheck(pin);
+      if(!chk.ok){ toast('Enter a valid pincode', 'error'); return; }
+      renderSummary();
+      sheet.classList.remove('hidden');
+    });
+
+    qs('#closeCart').addEventListener('click', closeCart);
+
+    paySuccess.addEventListener('click', ()=>{
+      sheet.classList.add('hidden');
+      checkoutModal.classList.add('hidden');
+      const orderId = 'SDB'+Math.floor(100000+Math.random()*900000);
+      localStorage.removeItem(CART_KEY);
+      renderCart();
+      toast('Payment successful! Order '+orderId+' placed.', 'success');
+      // Show simple order confirmation
+      setTimeout(()=>{
+        alert('Thank you!\nOrder ID: '+orderId+'\nYou will receive a confirmation via email/SMS.');
+      }, 400);
+    });
+    payFail.addEventListener('click', ()=>{
+      sheet.classList.add('hidden');
+      toast('Payment failed. Please try again.', 'error');
+    });
+
+    // expose addToCart globally
+    window.addToCart = addToCart;
+    window.updateQty = updateQty;
+    window.removeFromCart = removeFromCart;
+  </script>
+</body>
+</html>
